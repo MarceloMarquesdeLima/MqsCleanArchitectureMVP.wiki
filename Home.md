@@ -1,0 +1,35 @@
+Welcome to the MqsCleanArchitectureMVP wiki!
+
+Projetos Clean Architecture para seguimento Bancário
+Este roadmap organiza a implementação de um MVP bancário utilizando os princípios da Clean Architecture, garantindo separação de responsabilidades, escalabilidade e segurança.
+
+Core Financeiro (Domínio)
+
+Ledger (livro razão digital): Implementar entidades e regras de negócio para registrar transações.
+Gestão de contas e saldos: MVP que valida operações básicas de débito e crédito.
+Fluxo de pagamentos (PIX, TED, DOC): Casos de uso que orquestram transferências.
+Segurança e Autenticação
+
+Serviço de autenticação multifator (MFA): Implementado como caso de uso separado, desacoplado da infraestrutura.
+Tokenização e criptografia: Regras de negócio independentes de frameworks externos.
+Antifraude básico: MVP com regras simples de validação de transações suspeitas.
+Integração com APIs e Open Finance
+
+Gateway de APIs bancárias: MVP que expõe endpoints REST/GraphQL para saldo, extrato e transferências.
+Integração com BACEN/PIX: Infra layer que conecta serviços externos sem poluir regras de negócio.
+Open Finance: MVP que consome dados externos via adaptadores.
+Observabilidade e Infraestrutura
+
+Logs e auditoria: MVP com casos de uso que registram eventos críticos.
+Monitoramento básico: Adaptadores para métricas de performance e alertas.
+Deploy em nuvem (Docker/Kubernetes): Infra layer para validar escalabilidade.
+Docker Compose para desenvolvimento local
+
+Containers para SQL Server, MongoDB, Kafka, Zookeeper.
+API e serviços rodando em containers independentes.
+Kubernetes (K8s) para produção
+
+Deploy com Helm Charts.
+ConfigMaps e Secrets para credenciais.
+Horizontal Pod Autoscaler (HPA) para escalar serviços de leitura/escrita.
+Observabilidade com Prometheus + Grafana.
